@@ -1,0 +1,23 @@
+[project]
+name = "expense-tracker"
+version = "0.1.0"
+description = "A terminal expense tracker with monthly CSV history and spending charts"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib==3.11.2",
+    "textual==8.2.8",
+]
+
+[project.scripts]
+main = "expense_tracker:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["expense_tracker", "ledger", "charts"]
+
+[dependency-groups]
+dev = ["ruff>=0.14,<1"]

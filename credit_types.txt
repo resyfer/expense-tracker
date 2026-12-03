@@ -1,0 +1,5 @@
+Salary
+Repayment
+Loan
+Refund
+Other
