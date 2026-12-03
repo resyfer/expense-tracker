@@ -1,17 +1,18 @@
-High-Sugar Drinks
+Normal Food
 Normal-Sugar Drinks
 Sugar-Free Drinks
-Normal Food
-Fancy Food
-Restaurant Food
+Travel
 Sugar-Free Snacks
-High-Fat Snacks
 Snacks
+Quality of Life
+Fancy Food
+High-Sugar Drinks
+Restaurant Food
+High-Fat Snacks
 Stationery
 Apparel
-Quality of Life
-Travel
 Electronics
 Phone
 Rent
+Repayment
 Other
