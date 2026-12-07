@@ -1,6 +1,6 @@
 # Expense tracker
 
-A Python terminal app for recording debits and credits, editing history, and seeing
+A vibecoded Python terminal app for recording debits and credits, editing history, and seeing
 cash flow by transaction type. Dependencies are managed by **uv** in `pyproject.toml`, with
 resolved versions recorded in `uv.lock`. There is no requirements file.
 
