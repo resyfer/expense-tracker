@@ -322,7 +322,7 @@ class Store:
             raise LedgerError(
                 f"Cannot read {path.name}: {exc} No data was changed."
             ) from exc
-        return sorted(rows, key=lambda row: (row.date, row.id))
+        return sorted(rows, key=lambda row: (row.date, row.id), reverse=True)
 
     def month(self, year: int, month: int) -> list[Transaction]:
         with self._locked():
@@ -330,7 +330,8 @@ class Store:
 
     def year(self, year: int) -> list[Transaction]:
         with self._locked():
-            return [row for month in range(1, 13) for row in self._read(year, month)]
+            rows = [row for month in range(1, 13) for row in self._read(year, month)]
+            return sorted(rows, key=lambda row: (row.date, row.id), reverse=True)
 
     def save(self, transaction: Transaction, original: Transaction | None = None):
         import io
@@ -370,7 +371,7 @@ class Store:
                 writer.writeheader()
                 writer.writerows(
                     row.row()
-                    for row in sorted(rows, key=lambda row: (row.date, row.id))
+                    for row in sorted(rows, key=lambda row: (row.date, row.id), reverse=True)
                 )
                 pending[self.path(year, month).name] = output.getvalue()
             self._atomic_text(

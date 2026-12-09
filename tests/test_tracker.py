@@ -42,6 +42,16 @@ class LedgerTests(unittest.TestCase):
         self.assertTrue((self.directory / "202401.csv").exists())
         self.assertFalse((self.directory / ".pending-write.json").exists())
 
+    def test_transactions_are_newest_first(self):
+        older = self.transaction(day="2024-01-01", amount="10")
+        newer = self.transaction(day="2024-01-20", amount="20")
+        later_month = self.transaction(day="2024-02-01", amount="30")
+        for row in (older, newer, later_month):
+            self.store.save(row)
+
+        self.assertEqual(self.store.month(2024, 1), [newer, older])
+        self.assertEqual(self.store.year(2024), [later_month, newer, older])
+
     def test_same_month_edit_replaces_instead_of_duplicating(self):
         row = self.transaction()
         self.store.save(row)
@@ -67,7 +77,7 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(path.read_text(), content)
         credit = Transaction.create("2024-01-02", "20", "Refund", direction="credit")
         self.store.save(credit)
-        self.assertEqual(self.store.month(2024, 1), [row, credit])
+        self.assertEqual(self.store.month(2024, 1), [credit, row])
         self.assertEqual(
             path.read_text().splitlines()[0], "id,date,amount,direction,type,note"
         )
@@ -90,7 +100,7 @@ class LedgerTests(unittest.TestCase):
         moved = replace(row, date=date(2024, 2, 1))
         self.store.save(moved, row)
         self.assertEqual(self.store.month(2024, 1), [])
-        self.assertEqual(self.store.month(2024, 2), [moved, neighbor])
+        self.assertEqual(self.store.month(2024, 2), [neighbor, moved])
 
     def test_stale_edit_does_not_overwrite_another_edit(self):
         row = self.transaction()
